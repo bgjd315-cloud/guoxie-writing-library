@@ -98,18 +98,18 @@ function buildTopicMock(topicExId){
     title:ex.title,
     badge:`${group.title}・${ex.form}（一題到底模式）`,
     years:[],
-    instruction:isT?'閱讀下列材料，並依序回答問題（一）與問題（二）。':'閱讀下列引導材料，依作答要求完成一篇有組織的文章。',
+    instruction:isT?'閱讀下列材料，請分項回答下列問題：':(isJ?'請先閱讀以下資訊，並依據題意要求完成一篇文章。':'閱讀下文，回答問題。'),
     figure:ex.figure||null,
     passages,
-    q1:ex.question1?{label:'問題（一）',meta:'占 4 分・文長限 80 字以內（約 4 行）',limit:80,prompt:ex.question1.replace(/^問題（一）[：:]\s*/,'')}:null,
+    q1:ex.question1?{label:'問題（一）',meta:'',limit:80,prompt:ex.question1.replace(/^問題（一）[：:]\s*/,'')}:null,
     q2:{
-      label:ex.question1?'問題（二）':(isJ&&/不訂題|不必訂題/.test((ex.form||'')+(ex.task||''))?'作答說明（不必訂題）':'寫作題目'),
+      label:ex.question1?'問題（二）':(isJ&&/不訂題|不必訂題/.test((ex.form||'')+(ex.task||''))?'作答說明':'寫作題目'),
       titleMode:isJ&&/不訂題|不必訂題/.test((ex.form||'')+(ex.task||''))?'unnamed':'named',
-      meta:isT?'占 21 分・文長限 400 字以內（約 19 行）':(isJ?'會考寫作無硬性字數規定（基礎 350–450 字｜會考衝刺建議 500–650 字）':'情意寫作練習・文長不限（建議 600–800 字）'),
+      meta:'',
       coreTitle:ex.title,
       limit:isT?400:0,
       recommendedRange:isT?null:(isJ?[500,650]:[600,800]),
-      prompt:ex.task
+      prompt:ex.task.replace(/^問題（二）[：:]\s*/,'')
     },
     analysis:{
       q1Tip:ex.intent?.purpose||'先確認引導材料中的核心對比或處境，只客觀回應材料，不急著加個人結論。',
