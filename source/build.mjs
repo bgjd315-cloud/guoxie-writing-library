@@ -18,7 +18,7 @@ for(const kind of ['T','E'])for(const[theme,title]of categoryNames[kind]){const 
 // 新主題暫用相近的插畫。
 const artAlias={'T-1':'thinking','E-2':'feeling','T-9':'T-5','T-10':'T-8','T-11':'J-design'};for(const c of categories)c.art='art/'+(artAlias[c.id]||c.id)+'.webp';
 for(const c of cards)if(!c.category)throw Error('Missing category '+c.uid);
-// 全站統一使用完整主題名稱（首頁、工作台、概念說明一致）。
+// 全站統一使用完整主題名稱（首頁、工作臺、概念說明一致）。
 const fullThemeName={};for(const kind of ['T','E'])for(const[short,title]of categoryNames[kind])fullThemeName[short]=title;
 for(const c of cards){c.theme=fullThemeName[c.theme]||c.theme;essays[c.uid].majorTheme=c.theme;}
 fs.writeFileSync('content/essays.json',JSON.stringify(essays,null,2));fs.writeFileSync('dist/essays.js','window.ESSAYS='+JSON.stringify(essays)+';');
@@ -61,7 +61,7 @@ for(const m of mockPrompts){
   if(JSON.stringify(m).includes('**'))throw Error('Stray markdown ** in '+m.id);
 }
 fs.writeFileSync('dist/mock-prompts.js','window.MOCK_PROMPTS='+JSON.stringify(mockPrompts)+';');
-const globalHeader=`<div class="unified-bar"><a href="/">拾光寫作・題材庫</a><nav aria-label="整合網站"><a href="/junior/">國中作文</a><a href="/#library">高中主題分類</a><a href="/#exams">高中原題</a><a href="/#mock">完整仿題演練</a><a href="/#bank">我的題材庫</a><a href="/#notebook">我的紀錄</a><a href="/zhixing/#practice">知性工作台</a><a href="/qingyi/#practice">情意工作台</a></nav></div>`;
+const globalHeader=`<div class="unified-bar"><a href="/">拾光寫作・題材庫</a><nav aria-label="整合網站"><a href="/junior/">國中作文</a><a href="/#library">高中主題分類</a><a href="/#exams">高中原題</a><a href="/#mock">完整仿題演練</a><a href="/#bank">我的題材庫</a><a href="/#notebook">我的紀錄</a><a href="/zhixing/#practice">知性工作臺</a><a href="/qingyi/#practice">情意工作臺</a></nav></div>`;
 for(const kind of ['qingyi','zhixing']){fs.cpSync('modules/'+kind,'dist/'+kind,{recursive:true});if(kind==='zhixing'){const themeById=Object.fromEntries(cards.filter(c=>c.kind==='T').map(c=>[c.id,c.theme]));fs.appendFileSync('dist/zhixing/data.js','\n(()=>{const m='+JSON.stringify(themeById)+';for(const c of window.LIBRARY.concepts)if(m[c.id])c.theme=m[c.id];})();\n');}
  else{const qd=json('dist/qingyi/data.json');qd.categories=qd.categories.map(c=>fullThemeName[c]||c);for(const c of qd.cards)c.category=fullThemeName[c.category]||c.category;for(const d of qd.directions||[])delete d.evidence;fs.writeFileSync('dist/qingyi/data.json',JSON.stringify(qd));}
  let html=fs.readFileSync('dist/'+kind+'/index.html','utf8');html=html.replace('</head>','<link rel="stylesheet" href="/shared.css"><script src="/topic-examples-data.js" defer></script><script src="/topic-examples.js" defer></script><script src="/teaching-paths.js" defer></script><script src="/highlight.js" defer></script><script src="/models.js" defer></script><script src="/imitation.js" defer></script><script src="/essays.js" defer></script><script src="/shared.js" defer></script><script src="/materials-data.js" defer></script><script src="/materials.js" defer></script></head>').replace('<body>','<body class="workbench">'+globalHeader).replace('</body>','<script src="/bridge-'+kind+'.js" defer></script></body>');fs.writeFileSync('dist/'+kind+'/index.html',html);}

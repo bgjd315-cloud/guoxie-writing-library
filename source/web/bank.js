@@ -54,7 +54,7 @@ function itemHTML(m){
   </article>`;
 }
 
-function draftHTML({id,d}){return `<a class="bank-item qingyi-card" href="qingyi/?draft=${encodeURIComponent(id)}#practice"><div class="bank-item-head"><span class="mb-type mb-mine">己例・情意素材卡</span></div><h3>${H(d.title||'我的故事')}</h3><p class="small">${H(d.exam||'自由取材')} · ${chars(d.body)} 字</p><p>${H((d.event||d.body||'繼續整理故事細節').slice(0,90))}</p><span class="small">在情意工作台編輯 →</span></a>`;}
+function draftHTML({id,d}){return `<a class="bank-item qingyi-card" href="qingyi/?draft=${encodeURIComponent(id)}#practice"><div class="bank-item-head"><span class="mb-type mb-mine">己例・情意素材卡</span></div><h3>${H(d.title||'我的故事')}</h3><p class="small">${H(d.exam||'自由取材')} · ${chars(d.body)} 字</p><p>${H((d.event||d.body||'繼續整理故事細節').slice(0,90))}</p><span class="small">在情意工作臺編輯 →</span></a>`;}
 
 function list(){
   const all=entries(),drafts=qingyiDrafts(),q=view.q.trim().toLowerCase();

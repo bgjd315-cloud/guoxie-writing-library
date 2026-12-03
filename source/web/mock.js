@@ -274,11 +274,11 @@ function renderIndex(filterKind,scope){
       }).join('')}
     </div>
     <section class="panel" style="margin-top:24px">
-      <h2>也可以練全站 84 道主題仿題（高中 51 題＋國中 18 題）</h2>
-      <p>全站 23 個國高中主題的 69 道原創練習題皆已升級完整閱讀材料；點開任一練習題的「進入一題到底完整練筆 →」，都能直接套用這套四步驟工作台與「我的題材庫」連動。</p>
+      <h2>也可以練全站 84 道主題仿題（高中 66 題＋國中 18 題）</h2>
+      <p>全站 23 個國高中主題的 84 道原創練習題皆已升級完整閱讀材料；點開任一練習題的「進入一題到底完整練筆 →」，都能直接套用這套四步驟工作臺與「我的題材庫」連動。</p>
       <div style="display:flex;flex-wrap:wrap;gap:8px">
         <a class="btn" href="#library?kind=T">高中知性 11 主題（33 題）→</a>
-        <a class="btn" href="#library?kind=E">高中情意 6 主題（18 題）→</a>
+        <a class="btn" href="#library?kind=E">高中情意 6 主題（33 題）→</a>
         <a class="btn" href="/junior/#library">國中會考 6 主題（18 題）→</a>
       </div>
     </section>
@@ -718,7 +718,7 @@ function renderWorkspace(prompt){
           <div>
             <div class="mock-card">
               <h3>我的作答預覽與輸出</h3>
-              <p class="small" style="margin-bottom:10px">自修可直接留存，班級上課可選填班級座號姓名（未填會自動省略），一鍵複製即可貼到筆記或 Padlet 觀摩牆（格式與老師後台相容）。</p>
+              <p class="small" style="margin-bottom:10px">自修可直接留存，班級上課可選填班級座號姓名（未填會自動省略），一鍵複製即可貼到筆記或 Padlet 觀摩牆（格式與老師後臺相容）。</p>
               <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px">
                 <input id="mock-stu-class" value="${esc(st.stuClass)}" placeholder="班級（如 305）" style="width:100%;min-width:0;border:1px solid var(--sage-dark);border-radius:7px;padding:7px 9px;background:var(--paper);font-size:12px">
                 <input id="mock-stu-seat" value="${esc(st.stuSeat)}" placeholder="座號（如 12）" style="width:100%;min-width:0;border:1px solid var(--sage-dark);border-radius:7px;padding:7px 9px;background:var(--paper);font-size:12px">
@@ -816,7 +816,7 @@ function renderWorkspace(prompt){
           if(pill)pill.textContent='考場倒數 '+formatTimer(st.remainingSec);
           if(st.remainingSec===0){clearInterval(timerHandle);timerHandle=null;toast(`${examMinutes} 分鐘考場計時結束，可前往步驟 4 自評與輸出！`);}
         },1000);
-        const examNote=prompt.kind==='T'?'（學測國寫兩大題合 90 分，建議知性 40 分）':prompt.kind==='E'?'（學測國寫兩大題合 90 分，建議情意 50 分）':'';
+        const examNote=prompt.kind==='T'?'（學測國寫兩大題合計 90 分鐘，建議知性 40 分鐘）':prompt.kind==='E'?'（學測國寫兩大題合計 90 分鐘，建議情意 50 分鐘）':'';
         toast(`已切換考場實戰模式：隱藏提示與示範，開始 ${examMinutes} 分鐘計時${examNote}`);
       }else{
         st.timerRunning=false;st.timerPaused=false;
@@ -862,7 +862,7 @@ function renderWorkspace(prompt){
       const originKey='mock:'+prompt.id+':'+item.id;
       if(window.materialBank?.hasOrigin?.(originKey)){toast('這則他例已在「我的題材庫」中 ✓');return;}
       const factBody=item.essayParagraph||item.detail;
-      const kpSummary=Array.isArray(item.keyPoints)&&item.keyPoints.length?item.keyPoints.join('；'):(item.angle||`可用於《${prompt.title}》`);
+      const kpSummary=Array.isArray(item.keyPoints)&&item.keyPoints.length?item.keyPoints.join('；'):(item.angle||`可用於「${prompt.title}」`);
       const newId=window.materialBank?.put?.({kind:'other',title:item.title,theme:prompt.theme,type:item.type||'其他',fact:factBody,source:item.source||'',point:kpSummary,caution:item.caution||'',origin:originKey});
       if(newId){st.selectedIds=['bank:'+newId,...st.selectedIds.filter(x=>x!==item.id)];persist();toast('已將這則完整他例存入「我的題材庫」✓');draw();}
       else toast('無法儲存，請先複製文字或另存純文字檔');
@@ -893,8 +893,8 @@ function renderWorkspace(prompt){
       if(!detail){toast('請至少寫下具體情境或關鍵畫面');return;}
       const title=rawTitle||detail.replace(/\s+/g,'').slice(0,16)+(detail.length>16?'…':'');
       const entry=kind==='other'
-        ?{kind:'other',title,theme:prompt.theme,type:'其他',fact:detail,point:`可用於《${prompt.title}》`}
-        :{kind:'self',title,theme:prompt.theme,event:detail,point:`可用於《${prompt.title}》`};
+        ?{kind:'other',title,theme:prompt.theme,type:'其他',fact:detail,point:`可用於「${prompt.title}」`}
+        :{kind:'self',title,theme:prompt.theme,event:detail,point:`可用於「${prompt.title}」`};
       const newId=window.materialBank?.put?.(entry);
       if(!newId){toast('無法儲存至題材庫，請先複製文字留存');return;}
       st.selectedIds=['bank:'+newId,...st.selectedIds];
@@ -1022,8 +1022,8 @@ function renderWorkspace(prompt){
       const title=String(fd.get('title')||'').trim(),detail=String(fd.get('detail')||'').trim();
       if(!title||!detail){toast('請填寫標題與素材內容');return;}
       const entry=kind==='other'
-        ?{kind:'other',title,theme:prompt.theme,type:'其他',fact:detail,point:`練寫《${prompt.title}》時整理`}
-        :{kind:'self',title,theme:prompt.theme,event:detail,point:`練寫《${prompt.title}》時整理`};
+        ?{kind:'other',title,theme:prompt.theme,type:'其他',fact:detail,point:`練寫「${prompt.title}」時整理`}
+        :{kind:'self',title,theme:prompt.theme,event:detail,point:`練寫「${prompt.title}」時整理`};
       if(window.materialBank?.put?.(entry)){
         saveBack.reset();st.sbTitle='';st.sbDetail='';
         const cnt=window.getMyMaterialBankCount?.()||1;
