@@ -6,7 +6,7 @@
   "base": "/guoxie-writing-library/",
   "features": {
     "topics": 23,
-    "prompts": 69,
+    "prompts": 84,
     "completeMockPrompts": 24,
     "modelEntries": 216,
     "conceptExplanations": 111,

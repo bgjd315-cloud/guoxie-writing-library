@@ -1,5 +1,5 @@
 'use strict';
-// 完整仿題（一題到底模式）：整合 24 道完整仿題（高中知性 8・高中情意 8・國中會考 8）＋ 全站 69 道主題仿題，與「我的題材庫」雙向連動。
+// 完整仿題（一題到底模式）：整合 24 道完整仿題（高中知性 8・高中情意 8・國中會考 8）＋ 全站 84 道主題仿題，與「我的題材庫」雙向連動。
 (()=>{
 const STORE_KEY='guoxie-mock-drafts-v1';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -52,12 +52,20 @@ function buildTopicMock(topicExId){
   const {group,ex}=found;
   const isT=group.id.startsWith('T-'),isJ=group.id.startsWith('J-');
   const m=window.WRITING_MODELS?.[ex.model];
+  // 材料以【甲】【乙】等標籤分篇；沒有標籤的段落（含出處行）併入同一篇，不逐段編號
   const rawParas=String(ex.material||'').split(/\n+/).filter(Boolean);
-  const passages=rawParas.map((text,i)=>({
-    label:rawParas.length>1?(text.startsWith('【')?'':`【材料 ${i+1}】`):'【引導材料】',
+  const blocks=[];
+  for(const para of rawParas){
+    const tag=para.match(/^【[^】]+】/);
+    if(tag)blocks.push({label:tag[0],text:para.slice(tag[0].length).trim()});
+    else if(blocks.length)blocks[blocks.length-1].text+='\n'+para;
+    else blocks.push({label:'【引導材料】',text:para});
+  }
+  const passages=blocks.map((b,i)=>({
+    label:b.label,
     tone:i%2===0?'forest':'clay',
-    text:text.replace(/^【[^】]+】/,m=>m),
-    summary:text.slice(0,90)+(text.length>90?'…':''),
+    text:b.text,
+    summary:b.text.replace(/\n/g,'').slice(0,90)+(b.text.length>90?'…':''),
     keyPhrases:[],
     themePhrases:[]
   }));
@@ -266,7 +274,7 @@ function renderIndex(filterKind,scope){
       }).join('')}
     </div>
     <section class="panel" style="margin-top:24px">
-      <h2>也可以練全站 69 道主題仿題（高中 51 題＋國中 18 題）</h2>
+      <h2>也可以練全站 84 道主題仿題（高中 51 題＋國中 18 題）</h2>
       <p>全站 23 個國高中主題的 69 道原創練習題皆已升級完整閱讀材料；點開任一練習題的「進入一題到底完整練筆 →」，都能直接套用這套四步驟工作台與「我的題材庫」連動。</p>
       <div style="display:flex;flex-wrap:wrap;gap:8px">
         <a class="btn" href="#library?kind=T">高中知性 11 主題（33 題）→</a>
